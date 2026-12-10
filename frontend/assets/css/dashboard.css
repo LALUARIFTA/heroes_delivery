@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --scroll-track: #F1F5F9; --scroll-thumb: #CBD5E1; --scroll-thumb-hover: #4F46E5; }
+html.dark { --scroll-track: #0F172A; --scroll-thumb: #334155; --scroll-thumb-hover: #6366F1; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 9999px; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.animate-stagger { opacity: 0; animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.delay-1 { animation-delay: 40ms; } .delay-2 { animation-delay: 85ms; } .delay-3 { animation-delay: 130ms; }
+.delay-4 { animation-delay: 175ms; } .delay-5 { animation-delay: 220ms; }
+
+.nav-item { position: relative; transition: background-color 0.18s ease, color 0.18s ease; }
+.nav-item.active { background-color: #EEF2FF; color: #4F46E5; font-weight: 600; }
+html.dark .nav-item.active { background-color: rgba(79, 70, 229, 0.18); color: #A5B4FC; }
+.nav-item.active::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 4px; background-color: #4F46E5; border-radius: 4px 0 0 4px; }
+html.dark .nav-item.active::after { background-color: #818CF8; }
+
+.kpi-card { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease; }
+.kpi-card:hover { transform: translateY(-2px); }
+.modal-panel { animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.drawer-panel { animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.custom-cb { accent-color: #4F46E5; width: 15px; height: 15px; cursor: pointer; }
+.kanban-col.drag-over { outline: 2px dashed #4F46E5; outline-offset: -2px; background-color: rgba(79, 70, 229, 0.06); }
+
+.has-tooltip { position: relative; }
+.has-tooltip::before {
+  content: attr(data-tooltip); position: absolute; bottom: calc(100% + 7px); left: 50%;
+  transform: translateX(-50%) translateY(4px); background: #0F172A; color: #FFF;
+  font-size: 11px; font-weight: 500; white-space: nowrap; padding: 4px 8px; border-radius: 6px;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; z-index: 60;
+}
+.has-tooltip:hover::before { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media print {
+  aside, header, #toastContainer, #modalBackdrop, #drawerBackdrop { display: none !important; }
+  body, main { overflow: visible !important; height: auto !important; background: #FFF !important; }
+}
