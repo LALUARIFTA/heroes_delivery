@@ -240,7 +240,7 @@ function simulateIncomingOrder() {
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-500/20 text-accent-600 dark:text-accent-400 text-xs font-bold">
           <span class="w-2 h-2 rounded-full bg-accent-500 animate-ping"></span> Incoming Priority Dispatch
         </span>
-        <button onclick="closeModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-obsidian-900 border border-slate-100 dark:border-slate-700">
         <img src="${escapeHtml(pick.avatar)}" onerror="this.onerror=null;this.src=AVATAR_FALLBACK;" class="w-12 h-12 rounded-full object-cover" />
@@ -575,13 +575,13 @@ function renderOverviewPage(container) {
         ${uiState.overviewArea !== 'all' ? `
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-xs font-medium">
             Zone: ${escapeHtml(uiState.overviewArea)}
-            <button onclick="uiState.overviewArea='all'; renderCurrentPage();"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            <button aria-label="Hapus filter area" onclick="uiState.overviewArea='all'; renderCurrentPage();"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
           </span>
         ` : ''}
       </div>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="simulateIncomingOrder()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200/70 dark:border-slate-700 text-brand-600 dark:text-brand-400 text-[13px] font-semibold shadow-card hover:border-brand-400 transition">
+        <button aria-label="Live Dispatch" onclick="simulateIncomingOrder()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200/70 dark:border-slate-700 text-brand-600 dark:text-brand-400 text-[13px] font-semibold shadow-card hover:border-brand-400 transition">
           <i data-lucide="radio" class="w-4 h-4"></i><span class="hidden sm:inline">Live Dispatch</span>
         </button>
         <button onclick="openExportModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[13px] font-semibold shadow-sm transition">
@@ -689,7 +689,7 @@ function renderOverviewPage(container) {
           <table class="w-full min-w-[600px] text-left border-collapse">
             <thead>
               <tr class="text-[12.5px] font-medium text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-700/70">
-                <th class="py-3 px-2 w-8"><input type="checkbox" ${allPageSelected ? 'checked' : ''} onchange="toggleSelectAllOrders('overview', this.checked)" class="custom-cb" /></th>
+                <th class="py-3 px-2 w-8"><input aria-label="Pilih semua pesanan di halaman ini" type="checkbox" ${allPageSelected ? 'checked' : ''} onchange="toggleSelectAllOrders('overview', this.checked)" class="custom-cb" /></th>
                 <th class="py-3 px-2 cursor-pointer" onclick="toggleOverviewSort('orderNumber')">Order number ${sortIconHtml(uiState.overviewSort, 'orderNumber')}</th>
                 <th class="py-3 px-2 cursor-pointer" onclick="toggleOverviewSort('status')">Status ${sortIconHtml(uiState.overviewSort, 'status')}</th>
                 <th class="py-3 px-2 cursor-pointer" onclick="toggleOverviewSort('dateIso')">Date and Time ${sortIconHtml(uiState.overviewSort, 'dateIso')}</th>
@@ -705,16 +705,16 @@ function renderOverviewPage(container) {
                 </td></tr>
               ` : pageRows.map((o, i) => `
                 <tr onclick="openOrderDetailDrawer('${escapeHtml(o.id)}')" class="cursor-pointer hover:bg-brand-50/40 dark:hover:bg-slate-700/35 transition ${i % 2 === 1 ? 'bg-slate-50/45 dark:bg-slate-800/30' : ''}">
-                  <td class="py-3.5 px-2" onclick="event.stopPropagation()"><input type="checkbox" ${uiState.overviewSelected.has(o.id) ? 'checked' : ''} onchange="toggleSelectOrder('overview', '${escapeHtml(o.id)}', this.checked)" class="custom-cb" /></td>
+                  <td class="py-3.5 px-2" onclick="event.stopPropagation()"><input aria-label="Pilih pesanan ${escapeHtml(o.id)}" type="checkbox" ${uiState.overviewSelected.has(o.id) ? 'checked' : ''} onchange="toggleSelectOrder('overview', '${escapeHtml(o.id)}', this.checked)" class="custom-cb" /></td>
                   <td class="py-3.5 px-2 font-semibold">${escapeHtml(o.orderNumber)}</td>
                   <td class="py-3.5 px-2">${renderStatusBadge(o.status, o.id)}</td>
                   <td class="py-3.5 px-2 text-[12.5px] text-slate-400">${escapeHtml(o.dateDisplay)}</td>
                   <td class="py-3.5 px-2 font-bold ${getAmountColorClass(o.status)}">${formatCurrency(o.amount)}</td>
                   <td class="py-3.5 px-2 text-right" onclick="event.stopPropagation()">
                     <div class="inline-flex items-center gap-1">
-                      <button onclick="openOrderDetailDrawer('${escapeHtml(o.id)}')" data-tooltip="Detail" class="has-tooltip p-1.5 rounded-lg text-slate-400 hover:text-brand-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
-                      <button onclick="openOrderModal('${escapeHtml(o.id)}')" data-tooltip="Edit" class="has-tooltip p-1.5 rounded-lg text-slate-400 hover:text-amber-600"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-                      <button onclick="confirmDeleteOrder('${escapeHtml(o.id)}')" data-tooltip="Hapus" class="has-tooltip p-1.5 rounded-lg text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      <button aria-label="Detail pesanan ${escapeHtml(o.id)}" onclick="openOrderDetailDrawer('${escapeHtml(o.id)}')" data-tooltip="Detail" class="has-tooltip p-1.5 rounded-lg text-slate-400 hover:text-brand-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                      <button aria-label="Edit pesanan ${escapeHtml(o.id)}" onclick="openOrderModal('${escapeHtml(o.id)}')" data-tooltip="Edit" class="has-tooltip p-1.5 rounded-lg text-slate-400 hover:text-amber-600"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                      <button aria-label="Hapus pesanan ${escapeHtml(o.id)}" onclick="confirmDeleteOrder('${escapeHtml(o.id)}')" data-tooltip="Hapus" class="has-tooltip p-1.5 rounded-lg text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
                   </td>
                 </tr>
@@ -868,7 +868,7 @@ function renderOrdersPage(container) {
           <table class="w-full min-w-[740px] text-left border-collapse text-[13px]">
             <thead>
               <tr class="text-xs font-semibold text-slate-500 border-b border-slate-100 dark:border-slate-700">
-                <th class="py-3 px-2 w-8"><input type="checkbox" ${allSelected ? 'checked' : ''} onchange="toggleSelectAllOrders('orders', this.checked)" class="custom-cb" /></th>
+                <th class="py-3 px-2 w-8"><input aria-label="Pilih semua pesanan di halaman ini" type="checkbox" ${allSelected ? 'checked' : ''} onchange="toggleSelectAllOrders('orders', this.checked)" class="custom-cb" /></th>
                 <th class="py-3 px-2 cursor-pointer" onclick="toggleOrdersPageSort('orderNumber')">Order # ${sortIconHtml(uiState.ordersSort, 'orderNumber')}</th>
                 <th class="py-3 px-2 cursor-pointer" onclick="toggleOrdersPageSort('customer')">Customer ${sortIconHtml(uiState.ordersSort, 'customer')}</th>
                 <th class="py-3 px-2">Zone</th>
@@ -880,16 +880,16 @@ function renderOrdersPage(container) {
             <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50">
               ${pageRows.map(o => `
                 <tr onclick="openOrderDetailDrawer('${escapeHtml(o.id)}')" class="cursor-pointer hover:bg-brand-50/40 dark:hover:bg-slate-700/35">
-                  <td class="py-3 px-2" onclick="event.stopPropagation()"><input type="checkbox" ${uiState.ordersSelected.has(o.id) ? 'checked' : ''} onchange="toggleSelectOrder('orders', '${escapeHtml(o.id)}', this.checked)" class="custom-cb" /></td>
+                  <td class="py-3 px-2" onclick="event.stopPropagation()"><input aria-label="Pilih pesanan ${escapeHtml(o.id)}" type="checkbox" ${uiState.ordersSelected.has(o.id) ? 'checked' : ''} onchange="toggleSelectOrder('orders', '${escapeHtml(o.id)}', this.checked)" class="custom-cb" /></td>
                   <td class="py-3 px-2 font-semibold">${escapeHtml(o.orderNumber)}</td>
                   <td class="py-3 px-2"><div class="flex items-center gap-2"><img src="${escapeHtml(o.avatar || AVATAR_FALLBACK)}" onerror="this.onerror=null;this.src=AVATAR_FALLBACK;" class="w-7 h-7 rounded-full object-cover" /><span>${escapeHtml(o.customer)}</span></div></td>
                   <td class="py-3 px-2 text-slate-500 text-xs">${escapeHtml(o.area)}</td>
                   <td class="py-3 px-2">${renderStatusBadge(o.status, o.id)}</td>
                   <td class="py-3 px-2 font-bold ${getAmountColorClass(o.status)}">${formatCurrency(o.amount)}</td>
                   <td class="py-3 px-2 text-right" onclick="event.stopPropagation()">
-                    <button onclick="openOrderDetailDrawer('${escapeHtml(o.id)}')" class="p-1.5 text-slate-400 hover:text-brand-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
-                    <button onclick="openOrderModal('${escapeHtml(o.id)}')" class="p-1.5 text-slate-400 hover:text-amber-600"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-                    <button onclick="confirmDeleteOrder('${escapeHtml(o.id)}')" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    <button aria-label="Detail pesanan ${escapeHtml(o.id)}" onclick="openOrderDetailDrawer('${escapeHtml(o.id)}')" class="p-1.5 text-slate-400 hover:text-brand-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                    <button aria-label="Edit pesanan ${escapeHtml(o.id)}" onclick="openOrderModal('${escapeHtml(o.id)}')" class="p-1.5 text-slate-400 hover:text-amber-600"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                    <button aria-label="Hapus pesanan ${escapeHtml(o.id)}" onclick="confirmDeleteOrder('${escapeHtml(o.id)}')" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                   </td>
                 </tr>
               `).join('') || `<tr><td colspan="7" class="py-10 text-center text-slate-400">Data order kosong</td></tr>`}
@@ -960,7 +960,7 @@ function openOrderModal(editId = null) {
   openModal(`
     <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
       <h3 class="font-display font-bold text-base">${o ? 'Edit ' + escapeHtml(o.orderNumber) : 'New Delivery Order'}</h3>
-      <button onclick="closeModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup dialog" onclick="closeModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveOrderForm(event, '${o ? escapeHtml(o.id) : ''}')" class="p-6 space-y-3.5 text-xs">
       <div class="flex items-center gap-3">
@@ -1038,7 +1038,7 @@ function openOrderDetailDrawer(id) {
   openDrawer(`
     <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
       <div><p class="text-[11px] font-bold uppercase text-brand-600">Order Tracking</p><h3 class="font-display font-bold text-lg">${escapeHtml(o.orderNumber)}</h3></div>
-      <button onclick="closeDrawer()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Tutup detail pesanan" onclick="closeDrawer()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div class="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
       <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-obsidian-900">
@@ -1201,7 +1201,7 @@ function deleteConversation(id) {
 
 function openNewMessageModal() {
   openModal(`
-    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">New Conversation</h3><button onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">New Conversation</h3><button aria-label="Tutup dialog" onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
     <form onsubmit="createConversation(event)" class="p-6 space-y-3 text-xs">
       <input id="fMsgSender" required placeholder="Nama penerima *" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700" />
       <input id="fMsgRole" placeholder="Peran / Order Ref" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700" />
@@ -1373,7 +1373,7 @@ function renderStatisticsPage(container) {
 function openWithdrawModal() {
   const bal = computeWalletBalance();
   openModal(`
-    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">Request Payout</h3><button onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">Request Payout</h3><button aria-label="Tutup dialog" onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
     <form onsubmit="saveWithdrawForm(event)" class="p-6 space-y-3.5 text-xs">
       <p class="text-slate-500">Saldo tersedia: <strong class="text-brand-600">${formatCurrency(bal)}</strong></p>
       <div><label class="font-semibold block mb-1">Metode Pencairan *</label><select id="fPayMethod" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700"><option>BCA •••• 4821</option><option>Mandiri •••• 9912</option><option>GoPay •••• 7890</option></select></div>
@@ -1402,7 +1402,7 @@ function deletePayout(id) {
 function openZoneModal(editId = null) {
   const z = editId ? appState.zones.find(x => x.id === editId) : null;
   openModal(`
-    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${z ? 'Edit Zone' : 'Add Zone'}</h3><button onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${z ? 'Edit Zone' : 'Add Zone'}</h3><button aria-label="Tutup dialog" onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
     <form onsubmit="saveZoneForm(event, '${z ? escapeHtml(z.id) : ''}')" class="p-6 space-y-3 text-xs">
       <input id="fZoneName" required value="${escapeHtml(z ? z.name : '')}" placeholder="Nama Zona *" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700" />
       <div class="grid grid-cols-2 gap-3">
@@ -1498,7 +1498,7 @@ function saveProfileForm(e) {
 function openVehicleModal(editId = null) {
   const v = editId ? appState.vehicles.find(x => x.id === editId) : null;
   openModal(`
-    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${v ? 'Edit Fleet' : 'Add Fleet'}</h3><button onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${v ? 'Edit Fleet' : 'Add Fleet'}</h3><button aria-label="Tutup dialog" onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
     <form onsubmit="saveVehicleForm(event, '${v ? escapeHtml(v.id) : ''}')" class="p-6 space-y-3 text-xs">
       <input id="fVhModel" required value="${escapeHtml(v ? v.model : '')}" placeholder="Model kendaraan *" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700" />
       <div class="grid grid-cols-2 gap-3">
@@ -1609,7 +1609,7 @@ function toggleRuleStatus(id) { const r = appState.rateRules.find(x => x.id === 
 function openRuleModal(editId = null) {
   const r = editId ? appState.rateRules.find(x => x.id === editId) : null;
   openModal(`
-    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${r ? 'Edit Rule' : 'Add Rule'}</h3><button onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${r ? 'Edit Rule' : 'Add Rule'}</h3><button aria-label="Tutup dialog" onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
     <form onsubmit="saveRuleForm(event, '${r ? escapeHtml(r.id) : ''}')" class="p-6 space-y-3 text-xs">
       <input id="fRuleName" required value="${escapeHtml(r ? r.name : '')}" placeholder="Nama aturan *" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700" />
       <div class="grid grid-cols-3 gap-2">
@@ -1687,7 +1687,7 @@ function cycleTicketStatus(id) { const t = appState.tickets.find(x => x.id === i
 function openTicketModal(editId = null) {
   const t = editId ? appState.tickets.find(x => x.id === editId) : null;
   openModal(`
-    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${t ? 'Edit Ticket' : 'New Ticket'}</h3><button onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">${t ? 'Edit Ticket' : 'New Ticket'}</h3><button aria-label="Tutup dialog" onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
     <form onsubmit="saveTicketForm(event, '${t ? escapeHtml(t.id) : ''}')" class="p-6 space-y-3 text-xs">
       <input id="fTkSubject" required value="${escapeHtml(t ? t.subject : '')}" placeholder="Ringkasan kendala *" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700" />
       <div class="grid grid-cols-2 gap-3">
@@ -1728,7 +1728,7 @@ function copyReferralCode(code) { if (navigator.clipboard) navigator.clipboard.w
 
 function openExportModal() {
   openModal(`
-    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">Export HEROES Report</h3><button onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center"><h3 class="font-display font-bold text-base">Export HEROES Report</h3><button aria-label="Tutup dialog" onclick="closeModal()"><i data-lucide="x" class="w-4 h-4"></i></button></div>
     <div class="p-6 grid grid-cols-2 gap-3 text-xs">
       <button onclick="downloadOrdersCsv()" class="py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 font-semibold flex items-center justify-center gap-2"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i> Export CSV</button>
       <button onclick="closeModal(); window.print();" class="py-3 px-4 rounded-xl bg-brand-600 text-white font-semibold flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i> Print / PDF</button>

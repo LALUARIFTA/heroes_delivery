@@ -35,7 +35,7 @@
             </svg>
             <span class="font-display font-extrabold text-[22px] tracking-tight text-brand-600 dark:text-brand-400 leading-none">HEROES</span>
           </button>
-          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700">
+          <button aria-label="Tutup menu navigasi" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -104,7 +104,7 @@
       <!-- STICKY TOPBAR -->
       <header class="sticky top-0 z-30 h-[76px] shrink-0 bg-[#F4F5FA]/95 dark:bg-obsidian-950/95 backdrop-blur-md px-5 sm:px-8 flex items-center justify-between gap-3 border-b border-transparent dark:border-slate-800/60">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 shadow-sm">
+          <button aria-label="Buka menu navigasi" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 shadow-sm">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
           <div class="min-w-0">
@@ -131,7 +131,7 @@
 
           <!-- Notification Bell -->
           <div class="relative">
-            <button onclick="toggleDropdown('notifDropdown')" data-tooltip="Notifikasi" class="has-tooltip relative w-10 h-10 rounded-full bg-white dark:bg-obsidian-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shadow-card hover:border-brand-300 transition">
+            <button aria-label="Notifikasi" onclick="toggleDropdown('notifDropdown')" data-tooltip="Notifikasi" class="has-tooltip relative w-10 h-10 rounded-full bg-white dark:bg-obsidian-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shadow-card hover:border-brand-300 transition">
               <i data-lucide="bell" class="w-[19px] h-[19px]"></i>
               <span id="notifDot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent-500 ring-2 ring-white dark:ring-obsidian-800"></span>
             </button>
